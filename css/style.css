@@ -1,0 +1,620 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+:root {
+  --bg-white: #FFFFFF;
+  --bg-cream: #FDFBFB;
+  --bg-blush: #F9E4EA;
+  --bg-blush-soft: #FCF0F3;
+  --wine: #5E0B1D;
+  --wine-hover: #470816;
+  --berry: #A33B52;
+  --berry-soft: #C26076;
+  --footer-bg: #3E0914;
+  --text-main: #2A161A;
+  --text-muted: #6E565B;
+  --border-soft: #F0DCE2;
+  --shadow-card: 0 6px 24px -8px rgba(94, 11, 29, 0.08);
+  --shadow-card-hover: 0 18px 38px -12px rgba(94, 11, 29, 0.16);
+}
+
+/* Base Reset & Typography */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-serif-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-sans-body {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: #DFBDC6;
+  border-radius: 999px;
+  border: 2px solid var(--bg-cream);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--berry);
+}
+
+/* Visually Hidden Inputs (Accessible for :checked logic) */
+.css-control {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Keyframes */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.28); }
+  75% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+@keyframes subtleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* =========================================================
+   HEADER & NAVIGATION
+   ========================================================= */
+.site-header {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.nav-link {
+  position: relative;
+  color: var(--text-main);
+  transition: color 0.25s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  border-radius: 999px;
+  background-color: var(--wine);
+  transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--wine);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Mobile Menu Pure CSS Drawer */
+.mobile-drawer {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.25s ease;
+}
+
+#mobile-menu-toggle:checked ~ .mobile-drawer {
+  max-height: 460px;
+  opacity: 1;
+}
+
+.menu-icon-close {
+  display: none;
+}
+#mobile-menu-toggle:checked ~ .header-inner .menu-icon-open {
+  display: none;
+}
+#mobile-menu-toggle:checked ~ .header-inner .menu-icon-close {
+  display: block;
+}
+
+/* Logo blend cleanly on light background */
+.brand-logo-img {
+  mix-blend-mode: multiply;
+}
+
+/* =========================================================
+   BUTTONS & INTERACTIVE ACCENTS
+   ========================================================= */
+.btn-wine {
+  background-color: var(--wine);
+  color: #FFFFFF;
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: 0 8px 20px -8px rgba(94, 11, 29, 0.45);
+}
+
+.btn-wine:hover {
+  background-color: var(--wine-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -8px rgba(94, 11, 29, 0.55);
+}
+
+.btn-outline-wine {
+  border: 1.5px solid var(--wine);
+  color: var(--wine);
+  background-color: transparent;
+  transition: all 0.22s ease;
+}
+
+.btn-outline-wine:hover {
+  background-color: var(--wine);
+  color: #FFFFFF;
+}
+
+.btn-soft-blush {
+  background-color: var(--bg-blush);
+  color: var(--wine);
+  transition: all 0.22s ease;
+}
+
+.btn-soft-blush:hover {
+  background-color: var(--wine);
+  color: #FFFFFF;
+}
+
+/* =========================================================
+   PRODUCT CARDS & HOVER EFFECTS
+   ========================================================= */
+.product-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: #E2B8C4;
+}
+
+.product-card .product-img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.06);
+}
+
+.product-card .quick-cta {
+  opacity: 0.92;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.product-card:hover .quick-cta {
+  background-color: var(--wine);
+  color: #FFFFFF;
+  border-color: var(--wine);
+}
+
+/* Subtle fallback backdrop for images not yet added to folder */
+.product-img-frame {
+  background-color: #FFFFFF;
+  position: relative;
+}
+
+/* Wishlist Heart Toggle (Pure CSS :checked) */
+.fav-label {
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.fav-label:hover {
+  background-color: var(--bg-blush);
+  border-color: #E4B5C2;
+}
+
+.fav-label .heart-icon {
+  fill: none;
+  stroke: #7A4B56;
+  stroke-width: 1.8;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.fav-input:checked + .fav-label {
+  background-color: var(--bg-blush);
+  border-color: var(--berry);
+}
+
+.fav-input:checked + .fav-label .heart-icon {
+  fill: var(--berry);
+  stroke: var(--berry);
+  animation: heartPop 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Tooltip feedback for Wishlist */
+.fav-label .fav-text-off { display: inline; }
+.fav-label .fav-text-on { display: none; }
+.fav-input:checked + .fav-label .fav-text-off { display: none; }
+.fav-input:checked + .fav-label .fav-text-on { display: inline; }
+
+/* Focus ring accessibility for hidden checkboxes */
+.fav-input:focus-visible + .fav-label,
+.css-control:focus-visible + label {
+  outline: 2px solid var(--wine);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   PURE CSS CATEGORY FILTER (index.html & products.html)
+   ========================================================= */
+.filter-pill {
+  cursor: pointer;
+  border: 1.5px solid var(--border-soft);
+  background-color: var(--bg-white);
+  color: var(--text-main);
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.filter-pill:hover {
+  border-color: var(--berry);
+  background-color: var(--bg-blush);
+  color: var(--wine);
+}
+
+/* Active filter button styles */
+#filter-all:checked ~ .filter-controls label[for="filter-all"],
+#filter-lam-sach:checked ~ .filter-controls label[for="filter-lam-sach"],
+#filter-cap-am:checked ~ .filter-controls label[for="filter-cap-am"],
+#filter-chong-nang:checked ~ .filter-controls label[for="filter-chong-nang"] {
+  background-color: var(--wine);
+  border-color: var(--wine);
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px -6px rgba(94, 11, 29, 0.4);
+}
+
+#filter-all:checked ~ .filter-controls label[for="filter-all"] .pill-count,
+#filter-lam-sach:checked ~ .filter-controls label[for="filter-lam-sach"] .pill-count,
+#filter-cap-am:checked ~ .filter-controls label[for="filter-cap-am"] .pill-count,
+#filter-chong-nang:checked ~ .filter-controls label[for="filter-chong-nang"] .pill-count {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+/* Dynamic Filter Status Text */
+.filter-status-item {
+  display: none;
+}
+#filter-all:checked ~ .filter-status .status-all,
+#filter-lam-sach:checked ~ .filter-status .status-lam-sach,
+#filter-cap-am:checked ~ .filter-status .status-cap-am,
+#filter-chong-nang:checked ~ .filter-status .status-chong-nang {
+  display: inline-flex;
+  animation: fadeSlideUp 0.25s ease;
+}
+
+/* Filtering Logic */
+#filter-all:checked ~ .products-grid .product-item {
+  display: flex;
+  animation: fadeSlideUp 0.35s ease;
+}
+
+#filter-lam-sach:checked ~ .products-grid .product-item:not(.cat-lam-sach) {
+  display: none;
+}
+#filter-lam-sach:checked ~ .products-grid .product-item.cat-lam-sach {
+  display: flex;
+  animation: fadeSlideUp 0.35s ease;
+}
+
+#filter-cap-am:checked ~ .products-grid .product-item:not(.cat-cap-am) {
+  display: none;
+}
+#filter-cap-am:checked ~ .products-grid .product-item.cat-cap-am {
+  display: flex;
+  animation: fadeSlideUp 0.35s ease;
+}
+
+#filter-chong-nang:checked ~ .products-grid .product-item:not(.cat-chong-nang) {
+  display: none;
+}
+#filter-chong-nang:checked ~ .products-grid .product-item.cat-chong-nang {
+  display: flex;
+  animation: fadeSlideUp 0.35s ease;
+}
+
+/* =========================================================
+   MINI-QUIZ: CHỌN SẢN PHẨM THEO LOẠI DA (Pure CSS)
+   ========================================================= */
+.quiz-option-card {
+  cursor: pointer;
+  background-color: var(--bg-white);
+  border: 1.5px solid var(--border-soft);
+  transition: all 0.26s ease;
+}
+
+.quiz-option-card:hover {
+  border-color: #DCA8B6;
+  background-color: var(--bg-blush-soft);
+  transform: translateY(-2px);
+}
+
+.quiz-option-card .quiz-radio-dot {
+  border: 2px solid #CBB2B8;
+  transition: all 0.22s ease;
+}
+
+#quiz-oily:checked ~ .quiz-options label[for="quiz-oily"],
+#quiz-dry:checked ~ .quiz-options label[for="quiz-dry"],
+#quiz-sensitive:checked ~ .quiz-options label[for="quiz-sensitive"],
+#quiz-dull:checked ~ .quiz-options label[for="quiz-dull"] {
+  background-color: var(--wine);
+  border-color: var(--wine);
+  color: #FFFFFF;
+  box-shadow: 0 12px 28px -10px rgba(94, 11, 29, 0.42);
+}
+
+#quiz-oily:checked ~ .quiz-options label[for="quiz-oily"] .quiz-sub,
+#quiz-dry:checked ~ .quiz-options label[for="quiz-dry"] .quiz-sub,
+#quiz-sensitive:checked ~ .quiz-options label[for="quiz-sensitive"] .quiz-sub,
+#quiz-dull:checked ~ .quiz-options label[for="quiz-dull"] .quiz-sub {
+  color: #F9E4EA;
+}
+
+#quiz-oily:checked ~ .quiz-options label[for="quiz-oily"] .quiz-icon-wrap,
+#quiz-dry:checked ~ .quiz-options label[for="quiz-dry"] .quiz-icon-wrap,
+#quiz-sensitive:checked ~ .quiz-options label[for="quiz-sensitive"] .quiz-icon-wrap,
+#quiz-dull:checked ~ .quiz-options label[for="quiz-dull"] .quiz-icon-wrap {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+#quiz-oily:checked ~ .quiz-options label[for="quiz-oily"] .quiz-radio-dot,
+#quiz-dry:checked ~ .quiz-options label[for="quiz-dry"] .quiz-radio-dot,
+#quiz-sensitive:checked ~ .quiz-options label[for="quiz-sensitive"] .quiz-radio-dot,
+#quiz-dull:checked ~ .quiz-options label[for="quiz-dull"] .quiz-radio-dot {
+  border-color: #FFFFFF;
+  background-color: #FFFFFF;
+  box-shadow: inset 0 0 0 4px var(--wine);
+}
+
+.quiz-result-panel {
+  display: none;
+}
+
+#quiz-oily:checked ~ .quiz-results .result-oily,
+#quiz-dry:checked ~ .quiz-results .result-dry,
+#quiz-sensitive:checked ~ .quiz-results .result-sensitive,
+#quiz-dull:checked ~ .quiz-results .result-dull {
+  display: block;
+  animation: fadeSlideUp 0.38s ease;
+}
+
+/* =========================================================
+   PRODUCT DETAIL TABS, GALLERY & VARIANTS (Pure CSS)
+   ========================================================= */
+.detail-tab-label {
+  cursor: pointer;
+  color: var(--text-muted);
+  border-bottom: 2.5px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.detail-tab-label:hover {
+  color: var(--wine);
+}
+
+#tab-ingredients:checked ~ .detail-tab-nav label[for="tab-ingredients"],
+#tab-usage:checked ~ .detail-tab-nav label[for="tab-usage"],
+#tab-reviews:checked ~ .detail-tab-nav label[for="tab-reviews"] {
+  color: var(--wine);
+  border-bottom-color: var(--wine);
+}
+
+.detail-tab-panel {
+  display: none;
+}
+
+#tab-ingredients:checked ~ .detail-tab-content .panel-ingredients,
+#tab-usage:checked ~ .detail-tab-content .panel-usage,
+#tab-reviews:checked ~ .detail-tab-content .panel-reviews {
+  display: block;
+  animation: fadeSlideUp 0.32s ease;
+}
+
+/* Detail Thumbnail Gallery Switcher */
+.gallery-slide {
+  display: none;
+}
+
+#gallery-1:checked ~ .gallery-main .slide-1,
+#gallery-2:checked ~ .gallery-main .slide-2,
+#gallery-3:checked ~ .gallery-main .slide-3 {
+  display: flex;
+  animation: fadeSlideUp 0.28s ease;
+}
+
+.gallery-thumb {
+  cursor: pointer;
+  border: 2px solid var(--border-soft);
+  transition: all 0.22s ease;
+}
+
+.gallery-thumb:hover {
+  border-color: var(--berry-soft);
+}
+
+#gallery-1:checked ~ .gallery-thumbs label[for="gallery-1"],
+#gallery-2:checked ~ .gallery-thumbs label[for="gallery-2"],
+#gallery-3:checked ~ .gallery-thumbs label[for="gallery-3"] {
+  border-color: var(--wine);
+  box-shadow: 0 0 0 2px rgba(94, 11, 29, 0.14);
+}
+
+/* Detail Variant Selector */
+.variant-pill {
+  cursor: pointer;
+  border: 1.5px solid var(--border-soft);
+  background: #FFFFFF;
+  color: var(--text-main);
+  transition: all 0.22s ease;
+}
+
+.variant-pill:hover {
+  border-color: var(--berry);
+  background-color: var(--bg-blush-soft);
+}
+
+#var-50:checked ~ .variant-list label[for="var-50"],
+#var-100:checked ~ .variant-list label[for="var-100"],
+#var-combo:checked ~ .variant-list label[for="var-combo"] {
+  border-color: var(--wine);
+  background-color: var(--bg-blush);
+  color: var(--wine);
+  font-weight: 600;
+}
+
+.variant-price-item {
+  display: none;
+}
+#var-50:checked ~ .variant-price-display .price-50,
+#var-100:checked ~ .variant-price-display .price-100,
+#var-combo:checked ~ .variant-price-display .price-combo {
+  display: flex;
+  animation: fadeSlideUp 0.2s ease;
+}
+
+/* =========================================================
+   AUTH PAGE TABS (Pure CSS)
+   ========================================================= */
+.auth-tab-label {
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.25s ease;
+  position: relative;
+  z-index: 2;
+}
+
+#auth-login:checked ~ .auth-tabs label[for="auth-login"],
+#auth-register:checked ~ .auth-tabs label[for="auth-register"] {
+  color: var(--wine);
+  font-weight: 600;
+}
+
+.auth-tab-indicator {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#auth-register:checked ~ .auth-tabs .auth-tab-indicator {
+  transform: translateX(100%);
+}
+
+.auth-panel {
+  display: none;
+}
+
+#auth-login:checked ~ .auth-panels .panel-login,
+#auth-register:checked ~ .auth-panels .panel-register {
+  display: block;
+  animation: fadeSlideUp 0.32s ease;
+}
+
+/* =========================================================
+   CART OPTION RADIOS (Pure CSS)
+   ========================================================= */
+.radio-card {
+  cursor: pointer;
+  border: 1.5px solid var(--border-soft);
+  transition: all 0.22s ease;
+}
+
+.radio-card:hover {
+  border-color: #DCA8B6;
+  background-color: var(--bg-blush-soft);
+}
+
+.radio-card-input:checked + .radio-card {
+  border-color: var(--wine);
+  background-color: var(--bg-blush-soft);
+  box-shadow: 0 0 0 1px var(--wine);
+}
+
+.radio-card-input:checked + .radio-card .radio-dot {
+  border-color: var(--wine);
+  background-color: var(--wine);
+  box-shadow: inset 0 0 0 3px #FFFFFF;
+}
+
+/* Custom Checkbox Styling */
+.custom-check {
+  accent-color: var(--wine);
+}
+
+/* Soft Floral / Editorial Pattern Background */
+.bg-blush-editorial {
+  background: linear-gradient(135deg, #F9E4EA 0%, #FDF2F5 55%, #F9E4EA 100%);
+}
+
+.bg-wine-editorial {
+  background: radial-gradient(circle at 85% 20%, rgba(163, 59, 82, 0.45) 0%, transparent 52%),
+              linear-gradient(145deg, #5E0B1D 0%, #3E0914 100%);
+}
+
+/* Floating subtle badge */
+.float-gentle {
+  animation: subtleFloat 4s ease-in-out infinite;
+}
+
+/* Banner aspect protection */
+.hero-banner-wrap {
+  background-color: #4A0E1E;
+}
+
+/* Footer links */
+.footer-link {
+  color: rgba(255, 255, 255, 0.78);
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+.footer-link:hover {
+  color: #F9E4EA;
+  transform: translateX(3px);
+}
